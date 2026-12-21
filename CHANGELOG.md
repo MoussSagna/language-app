@@ -8,3 +8,4 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Ajouté
 
 - Workflow de branches (`main`, `dev`, branches de travail) et système de versions.
+- Dossier `agent/` avec les règles et le contexte du projet.
