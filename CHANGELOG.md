@@ -5,6 +5,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.2.0] - 2026-12-21
+
 ### Ajouté
 
 - Proxy serverless Vercel `POST /api/chat` : jeton `x-app-token`, validation Zod, prompt système (profil, mots connus, leçon en cours), réponse structurée de Claude (coréen, romanisation, traduction, correction, mots nouveaux).

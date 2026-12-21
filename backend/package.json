@@ -1,6 +1,6 @@
 {
   "name": "chingu-proxy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Proxy serverless (Vercel) qui garde la clé API Claude",
   "type": "module",
