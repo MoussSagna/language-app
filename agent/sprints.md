@@ -24,7 +24,8 @@ Objectif : l'app tourne sur le téléphone (Expo Go) avec tous les écrans de la
 - [ ] Panneau de traduction
 - [ ] Écran vocabulaire : onglets Mes mots / À revoir, liste, « Lancer une interro »
 - [ ] Écran d'interro : progression, QCM, retour bonne / mauvaise réponse, Suivant
-- [ ] Onglets Chat, Vocabulaire, Progrès, Profil (Progrès et Profil vides pour l'instant)
+- [ ] Écran Programme : parcours TOPIK I (unités, leçons, leçon en cours), en données fictives
+- [ ] Onglets Chat, Vocabulaire, Programme, Profil (Profil vide pour l'instant)
 - [ ] Stores Zustand avec données fictives
 - [ ] Vitest + premiers tests (génération des questions d'interro, tri du vocabulaire)
 - [ ] GitHub Actions : `tsc` + Vitest sur chaque PR
@@ -45,7 +46,22 @@ Objectif : une vraie conversation en coréen, par écrit.
 
 Fini quand : je discute avec Claude depuis le téléphone et la clé n'est jamais dans l'app.
 
-## Sprint 3 — La voix · `v0.3.0`
+## Sprint 3 — Programme TOPIK I · `v0.3.0`
+
+Objectif : apprendre en suivant un vrai programme, pas seulement en discutant.
+
+- [ ] Format du contenu : unité (titre, objectif), leçon (thème, mots, grammaire, scénario, phrases modèles)
+- [ ] Contenu de la 1re unité de TOPIK I (environ 5 leçons), rédigé avec Claude puis relu
+- [ ] Validation du contenu par un schéma Zod + test Vitest qui charge tout le programme
+- [ ] Écran Programme branché sur le contenu : unités, leçons, verrouillage et progression
+- [ ] Écran de leçon : présentation des mots et de la grammaire, puis « Commencer la conversation »
+- [ ] Le prompt système reçoit la leçon en cours : Claude fait pratiquer ses mots et sa grammaire
+- [ ] Bilan d'unité qui débloque l'unité suivante
+- [ ] Contenu des unités suivantes de TOPIK I, au fil des sprints
+
+Fini quand : je suis la 1re unité de bout en bout, leçon par leçon.
+
+## Sprint 4 — La voix · `v0.4.0`
 
 Objectif : parler et écouter.
 
@@ -57,7 +73,7 @@ Objectif : parler et écouter.
 
 Fini quand : je fais une conversation entière à la voix.
 
-## Sprint 4 — Aide pendant la conversation · `v0.4.0`
+## Sprint 5 — Aide pendant la conversation · `v0.5.0`
 
 Objectif : ne jamais rester bloqué.
 
@@ -67,7 +83,7 @@ Objectif : ne jamais rester bloqué.
 
 Fini quand : je peux débloquer chaque situation sans quitter l'app.
 
-## Sprint 5 — Vocabulaire local · `v0.5.0`
+## Sprint 6 — Vocabulaire local · `v0.6.0`
 
 Objectif : garder une trace des mots.
 
@@ -79,30 +95,30 @@ Objectif : garder une trace des mots.
 
 Fini quand : les mots survivent à un redémarrage de l'app et reviennent dans la conversation.
 
-## Sprint 6 — Interro de fin de séance · `v0.6.0`
+## Sprint 7 — Interro de fin de séance · `v0.7.0`
 
 Objectif : réviser à la fin de chaque séance.
 
 - [ ] Notion de séance (début, fin, mots vus)
-- [ ] Interro de 5 questions : mots de la séance + mots ratés en priorité
+- [ ] Interro de 5 questions : mots de la leçon ou de la séance + mots ratés en priorité
 - [ ] Types de questions : coréen -> français (QCM), écoute -> français
 - [ ] Mise à jour des compteurs réussis / ratés, liste « À revoir »
 - [ ] Écran de résultat
 
 Fini quand : chaque séance se termine par une interro qui met à jour mon vocabulaire.
 
-## Sprint 7 — Progrès et profil · `v0.7.0`
+## Sprint 8 — Progrès et profil · `v0.8.0`
 
 Objectif : voir ma progression et régler mon niveau.
 
 - [ ] Profil : niveau, erreurs fréquentes, lecture auto, voix
 - [ ] Le profil alimente le prompt système
-- [ ] Progrès : mots appris, séances, série de jours, réussite aux interros
+- [ ] Progrès : niveau TOPIK visé, leçons terminées, mots appris, séances, série de jours, réussite aux interros
 - [ ] Historique des conversations conservé localement
 
 Fini quand : le profil change vraiment la façon dont Claude me parle.
 
-## Sprint 8 — Finitions et V1 · `v1.0.0`
+## Sprint 9 — Finitions et V1 · `v1.0.0`
 
 Objectif : une app que j'utilise tous les jours.
 

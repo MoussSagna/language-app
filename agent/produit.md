@@ -8,6 +8,20 @@ Usage perso, améliorée petit à petit.
 Un partenaire de conversation en coréen. Je parle (voix) ou j'écris, Claude répond en coréen simple,
 comme dans une vraie rencontre, et m'aide quand je bloque. Les explications sont en français.
 
+## Programme d'apprentissage
+
+L'app suit un vrai programme, calé sur le **TOPIK** (Test of Proficiency in Korean, l'équivalent coréen du JLPT) :
+
+- TOPIK I : niveaux 1 et 2 (débutant). TOPIK II : niveaux 3 à 6 (intermédiaire à avancé).
+- La V1 couvre le **TOPIK I**, découpé en unités, puis en leçons.
+- Une leçon = un thème de la vie courante (se présenter, au café, la journée...), une liste de mots,
+  un ou deux points de grammaire et un scénario de conversation.
+- Claude mène la conversation selon la leçon en cours : il fait pratiquer les mots et la grammaire de la leçon,
+  en réutilisant ceux des leçons précédentes.
+- Chaque leçon se termine par une interro ; chaque unité par un bilan qui débloque l'unité suivante.
+- Le contenu du programme est stocké dans l'app (fichiers JSON dans `mobile/src/content/`), rédigé avec Claude puis relu.
+- La conversation libre reste possible à tout moment.
+
 ## Fonctionnalités de la V1
 
 1. Écran de conversation façon chat : bulles, saisie texte, bouton micro.
@@ -16,6 +30,7 @@ comme dans une vraie rencontre, et m'aide quand je bloque. Les explications sont
 4. Bouton « Je n'ai pas compris » qui affiche la traduction française de la dernière réplique.
 5. Liste de vocabulaire stockée localement : les mots appris et ceux que je rate, réutilisés dans les interros.
 6. Petite interro de vocabulaire à la fin de chaque séance.
+7. Programme TOPIK I : parcours d'unités et de leçons, leçon en cours, progression débloquée au fil des bilans.
 
 ## Contraintes
 
