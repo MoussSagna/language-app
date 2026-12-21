@@ -10,7 +10,14 @@ export const mockProgram: Unit[] = [
     lessons: [
       { id: "l1", title: "Bonjour !", theme: "Saluer, dire son nom", status: "done" },
       { id: "l2", title: "D'où viens-tu ?", theme: "Pays, nationalité", status: "done" },
-      { id: "l3", title: "Comment ça va ?", theme: "Humeur, activités du jour", status: "current" },
+      {
+        id: "l3",
+        title: "Comment ça va ?",
+        theme: "Humeur, activités du jour",
+        status: "current",
+        words: ["기분", "오늘", "운동", "지내다", "하다"],
+        grammar: ["Présent poli -아요/어요", "Passé poli -았어요/었어요"],
+      },
       { id: "l4", title: "Ma famille", theme: "Membres de la famille", status: "locked" },
       { id: "l5", title: "Bilan de l'unité", theme: "Révision et interro", status: "locked" },
     ],

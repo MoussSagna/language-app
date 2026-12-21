@@ -7,9 +7,9 @@ un tag de version et une entrée dans `CHANGELOG.md`. Une case cochée = fusionn
 
 Objectif : un dépôt propre avec des règles claires.
 
-- [ ] Dépôt, branches `main` (prod) et `dev`
-- [ ] Workflow, versions, tests (`CONTRIBUTING.md`)
-- [ ] Dossier `agent/` : produit, architecture, design, sprints, règles
+- [x] Dépôt, branches `main` (prod) et `dev`
+- [x] Workflow, versions, tests (`CONTRIBUTING.md`)
+- [x] Dossier `agent/` : produit, architecture, design, sprints, règles
 
 Fini quand : la PR de doc est fusionnée dans `dev`.
 
@@ -36,13 +36,13 @@ Fini quand : on navigue dans tous les écrans sur le téléphone et la CI est ve
 
 Objectif : une vraie conversation en coréen, par écrit.
 
-- [ ] Backend proxy Vercel : `POST /api/chat`, validation Zod, jeton `x-app-token`
-- [ ] Prompt système : niveau, erreurs fréquentes, mots connus, façon de mener la leçon
-- [ ] Réponse structurée : coréen, romanisation, traduction, correction, mots nouveaux
-- [ ] Tests Vitest du backend (client Claude simulé)
+- [x] Backend proxy Vercel : `POST /api/chat`, validation Zod, jeton `x-app-token`
+- [x] Prompt système : niveau, erreurs fréquentes, mots connus, façon de mener la leçon
+- [x] Réponse structurée : coréen, romanisation, traduction, correction, mots nouveaux
+- [x] Tests Vitest du backend (client Claude simulé)
 - [ ] Déploiement Vercel, variables `ANTHROPIC_API_KEY` et `APP_TOKEN`
-- [ ] App : `services/chatApi.ts`, store de conversation, états de chargement et d'erreur
-- [ ] Affichage de la correction sous ma bulle quand je me trompe
+- [x] App : `services/chatApi.ts`, store de conversation, états de chargement et d'erreur
+- [x] Affichage de la correction sous ma bulle quand je me trompe
 
 Fini quand : je discute avec Claude depuis le téléphone et la clé n'est jamais dans l'app.
 

@@ -1,0 +1,22 @@
+{
+  "name": "chingu-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proxy serverless (Vercel) qui garde la clé API Claude",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}

@@ -7,6 +7,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
+- Proxy serverless Vercel `POST /api/chat` : jeton `x-app-token`, validation Zod, prompt système (profil, mots connus, leçon en cours), réponse structurée de Claude (coréen, romanisation, traduction, correction, mots nouveaux).
+- Le chat de l'app appelle le proxy quand `EXPO_PUBLIC_API_URL` est configurée (sinon réponses fictives), avec gestion du chargement et des erreurs.
+- Les corrections de Claude s'affichent sous la phrase de l'apprenant, et les mots nouveaux rejoignent le vocabulaire.
+- Tests Vitest du backend et du client du proxy, job backend dans la CI.
+
+## [0.1.0] - 2026-12-21
+
+### Ajouté
+
 - L'app s'appelle Chingu (친구).
 - App Expo (SDK 58) avec expo-router, NativeWind, Zustand et la police Inter.
 - Écrans de la maquette sur données fictives : accueil, chat, panneau de traduction, vocabulaire, interro, programme TOPIK I, profil.
