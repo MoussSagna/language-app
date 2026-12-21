@@ -36,3 +36,10 @@ Tant qu'on est en `0.x`, l'app est en construction.
 2. PR `dev` -> `main`.
 3. Une fois fusionnée, créer le tag sur `main` : `git tag vx.y.z && git push origin vx.y.z`,
    et une release GitHub à partir de ce tag.
+
+## Tests
+
+- Tests unitaires avec [Vitest](https://vitest.dev/), dans l'app et dans le backend (`npm test`).
+- Chaque PR vers `dev` doit passer les tests.
+- La logique (appel au proxy, prompt, vocabulaire, interro) vit dans des fonctions et des hooks testables ;
+  les composants d'interface restent fins.
