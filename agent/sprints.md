@@ -7,9 +7,9 @@ un tag de version et une entrée dans `CHANGELOG.md`. Une case cochée = fusionn
 
 Objectif : un dépôt propre avec des règles claires.
 
-- [ ] Dépôt, branches `main` (prod) et `dev`
-- [ ] Workflow, versions, tests (`CONTRIBUTING.md`)
-- [ ] Dossier `agent/` : produit, architecture, design, sprints, règles
+- [x] Dépôt, branches `main` (prod) et `dev`
+- [x] Workflow, versions, tests (`CONTRIBUTING.md`)
+- [x] Dossier `agent/` : produit, architecture, design, sprints, règles
 
 Fini quand : la PR de doc est fusionnée dans `dev`.
 
