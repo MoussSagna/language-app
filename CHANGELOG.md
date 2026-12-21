@@ -7,6 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
+- L'app s'appelle Chingu (친구).
 - App Expo (SDK 58) avec expo-router, NativeWind, Zustand et la police Inter.
 - Écrans de la maquette sur données fictives : accueil, chat, panneau de traduction, vocabulaire, interro, programme TOPIK I, profil.
 - Logique testée avec Vitest : construction de l'interro, déroulé de l'interro, mots à revoir, progression du programme.

@@ -1,6 +1,6 @@
-# language-app
+# Chingu (친구)
 
-Application mobile personnelle pour apprendre le coréen en conversation avec Claude, en suivant un programme calé sur le TOPIK.
+« Ami » en coréen. Application mobile personnelle pour apprendre le coréen en conversation avec Claude, en suivant un programme calé sur le TOPIK.
 
 - Règles, architecture, design et sprints : [agent/](agent/README.md)
 - Workflow et versions : [CONTRIBUTING.md](CONTRIBUTING.md)

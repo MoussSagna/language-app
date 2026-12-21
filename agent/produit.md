@@ -1,5 +1,7 @@
 # Produit
 
+Nom de l'app : **Chingu (친구)**, « ami » en coréen : un partenaire de conversation.
+
 Application mobile personnelle pour apprendre le coréen en conversation avec Claude.
 Usage perso, améliorée petit à petit.
 
