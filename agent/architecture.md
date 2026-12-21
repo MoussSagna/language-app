@@ -1,22 +1,34 @@
 # Architecture
 
+## Vue d'ensemble
+
+App mobile (React Native + Expo) -> Backend proxy (fonction serverless, garde la clé) -> API Claude (Anthropic).
+
 ## Dossiers
 
 ```
 language-app/
-  mobile/                  app Expo (React Native, TypeScript)
-    app/                   écrans (expo-router) : chat, vocabulaire, interro
-    src/api/               appel au proxy
-    src/features/chat/     bulles, saisie, micro, hook useChat
-    src/features/voice/    reconnaissance et synthèse vocale
-    src/features/vocab/    stockage du vocabulaire et interro
-    src/config/            profil de l'apprenant (niveau, erreurs fréquentes)
-  backend/                 proxy serverless (Cloudflare Worker)
-    src/index.ts           route POST /chat
-    src/prompt.ts          prompt système
-    src/schema.ts          validation des requêtes et format des réponses
-  agent/                   règles et contexte du projet
+  mobile/                    app Expo (TypeScript)
+    app/                     routes expo-router (écrans)
+    src/
+      components/            composants UI réutilisables (ui/, chat/, vocab/, quiz/)
+      features/              logique métier par fonctionnalité (chat, vocab, quiz)
+      services/              accès extérieur : appel au proxy, stockage
+      hooks/                 hooks (voix, stockage, ...)
+      store/                 état global (Zustand)
+      utils/                 helpers (format, ...)
+      types/                 types TypeScript partagés
+      theme/                 couleurs et typo exportées pour le code (miroir du thème Tailwind)
+    assets/                  images, sons, polices
+  backend/                   proxy serverless
+    api/chat.ts              route POST /api/chat
+    src/prompt.ts            prompt système
+    src/schema.ts            validation des requêtes et format des réponses
+  agent/                     règles et contexte du projet
 ```
+
+Règle : les écrans (`app/`) assemblent des composants et appellent des hooks ou le store.
+La logique pure (sélection des mots, construction des questions...) vit dans `features/` et est testée avec Vitest.
 
 ## Librairies
 
@@ -24,7 +36,8 @@ language-app/
 |---|---|---|
 | App | Expo SDK 58, TypeScript | |
 | Navigation | expo-router | |
-| Style | NativeWind 4 (Tailwind CSS 3) | NativeWind 4 ne supporte pas encore Tailwind 4 |
+| Style | NativeWind 4 (Tailwind CSS 3) | Thème dans [design.md](design.md). NativeWind 4 ne supporte pas encore Tailwind 4 |
+| État global | Zustand | Un store par domaine (`chatStore`, `vocabStore`) |
 | Reconnaissance vocale | expo-speech-recognition (`ko-KR`) | Ne marche pas dans Expo Go : il faut un development build |
 | Synthèse vocale | expo-speech | |
 | Stockage local | expo-sqlite | Vocabulaire : mots appris, ratés, compteurs |
@@ -32,9 +45,9 @@ language-app/
 
 ## Backend proxy
 
-- Cloudflare Worker, une route `POST /chat`.
-- La clé Anthropic est un secret du Worker (`wrangler secret put ANTHROPIC_API_KEY`).
-- L'app envoie un jeton partagé dans l'en-tête `x-app-token` (secret `APP_TOKEN`) pour que personne d'autre n'utilise le proxy.
+- Fonction serverless Vercel, une route `POST /api/chat`.
+- La clé Anthropic est une variable d'environnement Vercel (`ANTHROPIC_API_KEY`), jamais dans l'app.
+- L'app envoie un jeton partagé dans l'en-tête `x-app-token` (variable `APP_TOKEN`) pour que personne d'autre n'utilise le proxy.
 - Requête : l'historique de la conversation et le profil de l'apprenant.
 
 ## Appel à Claude

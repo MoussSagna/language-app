@@ -1,7 +1,7 @@
 # Règles de travail
 
-- Ne pas coder d'interface avant d'avoir la maquette de Mouss. L'interface suit la maquette.
-- Avancer étape par étape : la première itération est l'écran de chat relié au proxy.
+- L'interface suit la maquette de Mouss et le thème de [design.md](design.md).
+- Avancer sprint par sprint, dans l'ordre de [sprints.md](sprints.md).
 - Code simple et bien découpé, en TypeScript strict.
-- Aucun secret dans le dépôt ni dans l'app (`.dev.vars` et `.env` sont ignorés par git).
+- Aucun secret dans le dépôt ni dans l'app (les fichiers `.env*` sont ignorés par git).
 - Interface en français, réponses de Claude en coréen, explications en français.

@@ -6,6 +6,8 @@ Règles et contexte du projet pour les agents IA (et pour moi). À lire avant to
 |---|---|
 | [produit.md](produit.md) | Le concept de l'app et les fonctionnalités de la V1 |
 | [architecture.md](architecture.md) | Dossiers, librairies, backend proxy, format des réponses de Claude |
+| [design.md](design.md) | Couleurs, typo et composants repris de la maquette |
+| [sprints.md](sprints.md) | Découpage en sprints, de A à Z |
 | [workflow.md](workflow.md) | Branches, commits, versions, releases |
 | [tests.md](tests.md) | Tests unitaires avec Vitest |
 | [regles.md](regles.md) | Règles de travail à respecter |

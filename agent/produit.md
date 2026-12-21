@@ -22,4 +22,4 @@ comme dans une vraie rencontre, et m'aide quand je bloque. Les explications sont
 - La clé API n'est jamais dans l'app : elle reste dans le backend proxy.
 - Interface moderne, épurée, utilisable d'une main sur le téléphone.
 - Code simple et bien découpé, facile à faire évoluer.
-- L'interface suit la maquette fournie par Mouss.
+- L'interface suit la maquette fournie par Mouss (voir [design.md](design.md)).
