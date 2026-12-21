@@ -17,18 +17,18 @@ Fini quand : la PR de doc est fusionnée dans `dev`.
 
 Objectif : l'app tourne sur le téléphone (Expo Go) avec tous les écrans de la maquette, sur des données fictives.
 
-- [ ] App Expo SDK 58 + TypeScript strict, expo-router, NativeWind (thème de `design.md`), police Inter
-- [ ] Composants UI de base : `AppText`, `Button`, `Chip`, `IconButton`, `Card`
-- [ ] Écran d'accueil (« Apprends le coréen en conversation », bouton Commencer)
-- [ ] Écran de chat : en-tête, puce de niveau, bulles, puces « Je n'ai pas compris » / « Aide », barre de saisie avec micro
-- [ ] Panneau de traduction
-- [ ] Écran vocabulaire : onglets Mes mots / À revoir, liste, « Lancer une interro »
-- [ ] Écran d'interro : progression, QCM, retour bonne / mauvaise réponse, Suivant
-- [ ] Écran Programme : parcours TOPIK I (unités, leçons, leçon en cours), en données fictives
-- [ ] Onglets Chat, Vocabulaire, Programme, Profil (Profil vide pour l'instant)
-- [ ] Stores Zustand avec données fictives
-- [ ] Vitest + premiers tests (génération des questions d'interro, tri du vocabulaire)
-- [ ] GitHub Actions : `tsc` + Vitest sur chaque PR
+- [x] App Expo SDK 58 + TypeScript strict, expo-router, NativeWind (thème de `design.md`), police Inter
+- [x] Composants UI de base : `AppText`, `Button`, `Chip`, `IconButton`, `Card`
+- [x] Écran d'accueil (« Apprends le coréen en conversation », bouton Commencer)
+- [x] Écran de chat : en-tête, puce de niveau, bulles, puces « Je n'ai pas compris » / « Aide », barre de saisie avec micro
+- [x] Panneau de traduction
+- [x] Écran vocabulaire : onglets Mes mots / À revoir, liste, « Lancer une interro »
+- [x] Écran d'interro : progression, QCM, retour bonne / mauvaise réponse, Suivant
+- [x] Écran Programme : parcours TOPIK I (unités, leçons, leçon en cours), en données fictives
+- [x] Onglets Chat, Vocabulaire, Programme, Profil (Profil vide pour l'instant)
+- [x] Stores Zustand avec données fictives
+- [x] Vitest + premiers tests (génération des questions d'interro, tri du vocabulaire)
+- [x] GitHub Actions : `tsc` + Vitest sur chaque PR
 
 Fini quand : on navigue dans tous les écrans sur le téléphone et la CI est verte.
 
