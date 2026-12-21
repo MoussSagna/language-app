@@ -21,7 +21,9 @@ language-app/
       theme/                 couleurs et typo exportées pour le code (miroir du thème Tailwind)
     assets/                  images, sons, polices
   backend/                   proxy serverless
-    api/chat.ts              route POST /api/chat
+    api/chat.ts              route POST /api/chat (fonction Vercel)
+    src/handler.ts           jeton, validation, réponse (testé sans appeler Claude)
+    src/claude.ts            appel à l'API Claude
     src/prompt.ts            prompt système
     src/schema.ts            validation des requêtes et format des réponses
   agent/                     règles et contexte du projet
@@ -48,7 +50,8 @@ La logique pure (sélection des mots, construction des questions...) vit dans `f
 - Fonction serverless Vercel, une route `POST /api/chat`.
 - La clé Anthropic est une variable d'environnement Vercel (`ANTHROPIC_API_KEY`), jamais dans l'app.
 - L'app envoie un jeton partagé dans l'en-tête `x-app-token` (variable `APP_TOKEN`) pour que personne d'autre n'utilise le proxy.
-- Requête : l'historique de la conversation et le profil de l'apprenant.
+- Requête : l'historique de la conversation (40 messages max), le profil de l'apprenant et la leçon en cours.
+- Côté app : `EXPO_PUBLIC_API_URL` et `EXPO_PUBLIC_APP_TOKEN` dans `mobile/.env`. Sans URL, l'app reste sur des réponses fictives.
 
 ## Appel à Claude
 

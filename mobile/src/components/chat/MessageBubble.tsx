@@ -1,8 +1,10 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { View } from "react-native";
-import type { ChatMessage } from "@/types";
+import type { AssistantMessage, ChatMessage } from "@/types";
 import { AppText } from "@/components/ui/AppText";
 import { Avatar } from "@/components/ui/Avatar";
 import { IconButton } from "@/components/ui/IconButton";
+import { colors } from "@/theme/colors";
 
 type Props = {
   message: ChatMessage;
@@ -20,6 +22,27 @@ export function MessageBubble({ message, onPlay }: Props) {
       </View>
     );
   }
+  return (
+    <View className="gap-2">
+      {message.correction ? <CorrectionNote text={message.correction} /> : null}
+      <AssistantBubble message={message} onPlay={onPlay} />
+    </View>
+  );
+}
+
+/** Correction de la phrase précédente de l'apprenant, affichée sous sa bulle. */
+function CorrectionNote({ text }: { text: string }) {
+  return (
+    <View className="max-w-[85%] flex-row items-start gap-2 self-end rounded-2xl bg-primary-soft px-3 py-2">
+      <MaterialIcons name="lightbulb-outline" size={16} color={colors.primary} style={{ marginTop: 1 }} />
+      <AppText variant="caption" className="flex-1 text-ink">
+        {text}
+      </AppText>
+    </View>
+  );
+}
+
+function AssistantBubble({ message, onPlay }: { message: AssistantMessage; onPlay?: (korean: string) => void }) {
   return (
     <View className="max-w-[88%] flex-row items-start gap-2 self-start">
       <Avatar />

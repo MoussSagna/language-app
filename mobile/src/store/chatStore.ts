@@ -1,8 +1,13 @@
 import { create } from "zustand";
+import { learnerProfile } from "@/config/learner";
 import { mockConversation } from "@/content/mock/conversation";
+import { mockProgram } from "@/content/mock/program";
+import { currentLesson } from "@/features/program/program";
+import { ChatApiError, lessonContext } from "@/services/chatApi";
 import { sendChat } from "@/services/chatService";
 import type { AssistantMessage, ChatMessage } from "@/types";
 import { createId } from "@/utils/id";
+import { useVocabStore } from "./vocabStore";
 
 type ChatState = {
   messages: ChatMessage[];
@@ -22,11 +27,18 @@ export const useChatStore = create<ChatState>((set, get) => ({
     if (!trimmed || get().isSending) return;
     const history: ChatMessage[] = [...get().messages, { id: createId("m"), role: "user", text: trimmed }];
     set({ messages: history, isSending: true, error: null });
+
+    const current = currentLesson(mockProgram);
+    const knownWords = useVocabStore.getState().words.map((w) => w.korean);
     try {
-      const reply = await sendChat(history);
+      const reply = await sendChat(history, {
+        learner: { ...learnerProfile, knownWords },
+        lesson: current ? lessonContext(current.lesson, current.unit.topikLevel) : undefined,
+      });
       set({ messages: [...get().messages, { ...reply, id: createId("m") }] });
-    } catch {
-      set({ error: "Impossible de joindre Claude. Réessaie." });
+      if (reply.newWords?.length) useVocabStore.getState().addWords(reply.newWords);
+    } catch (err) {
+      set({ error: err instanceof ChatApiError ? err.message : "Impossible de joindre Claude. Réessaie." });
     } finally {
       set({ isSending: false });
     }

@@ -8,7 +8,11 @@ export type ChatMessage =
       romanization: string;
       translation: string;
       correction?: string | null;
+      newWords?: NewWord[];
     };
+
+/** Mot nouveau signalé par Claude dans une réplique. */
+export type NewWord = { korean: string; romanization: string; french: string };
 
 export type AssistantMessage = Extract<ChatMessage, { role: "assistant" }>;
 
@@ -38,6 +42,8 @@ export type Lesson = {
   title: string;
   theme: string;
   status: LessonStatus;
+  words?: string[];
+  grammar?: string[];
 };
 
 export type Unit = {
