@@ -5,6 +5,39 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.5.0] - 2026-12-23
+
+### Ajouté
+
+- Exercices jouables à la fin de chaque leçon : choix multiple, texte à trous, réponse courte et traduction, avec la bonne réponse et l'explication après chaque essai.
+- Correction tolérante : majuscules, accents, espaces et ponctuation finale ne comptent pas, plusieurs réponses acceptées.
+- 3 à 4 exercices par leçon dans l'unité 1.
+
+### Modifié
+
+- Une leçon n'est validée qu'avec 80 % de bonnes réponses à ses exercices ; le score est enregistré dans l'activité.
+
+## [0.4.1] - 2026-12-23 (non publiée, incluse dans 0.5.0)
+
+### Modifié
+
+- Écrans alignés sur la maquette : Leçon (objectifs, exemples, mots et grammaire en cartes), Bilan d'unité (même mise en page que l'interro), écran de résultat commun à l'interro et au bilan.
+- La romanisation s'affiche sous chaque mot du vocabulaire et sous les exemples des leçons.
+- Changement de cap : Chingu devient une app de suivi d'apprentissage. Onglets Programme, Vocabulaire et Progrès ; l'accueil est mis à jour.
+- Le vocabulaire démarre vide et se remplit avec les mots des leçons terminées.
+
+### Ajouté
+
+- Programme TOPIK I : référentiel (`docs/KOREAN_CURRICULUM.md`), schémas de contenu validés avec Zod, 1re unité « Sons et premières rencontres » (5 leçons), écran Leçon et bilan d'unité qui débloque la suite.
+- Écran Progrès : série de jours d'affilée, 7 derniers jours, leçons terminées, mots appris et à revoir, réussite aux interros, unité en cours, activité récente.
+- Sauvegarde sur le téléphone du programme, du vocabulaire et de l'historique d'activité (Zustand `persist` + AsyncStorage).
+- Les interros et les bilans d'unité enregistrent leur score.
+
+### Supprimé
+
+- Le chat, le proxy Vercel (`backend/`), la clé API et l'onglet Profil.
+- Les fichiers en double : `pnpm-lock.yaml`, `package.json` vide à la racine, `.vscode/`.
+
 ## [0.2.0] - 2026-12-21
 
 ### Ajouté

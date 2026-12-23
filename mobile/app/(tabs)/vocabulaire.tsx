@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SegmentedTabs } from "@/components/vocab/SegmentedTabs";
 import { WordCard } from "@/components/vocab/WordCard";
-import { wordsToReview } from "@/features/vocab/vocab";
+import { MIN_QUIZ_WORDS } from "@/features/quiz/buildQuiz";
+import { isLearned, wordsToReview } from "@/features/vocab/vocab";
 import { useVocabStore } from "@/store/vocabStore";
 
 type Tab = "all" | "review";
@@ -34,12 +35,27 @@ export default function VocabularyScreen() {
       <FlatList
         data={shown}
         keyExtractor={(w) => w.id}
-        renderItem={({ item }) => <WordCard word={item} />}
+        renderItem={({ item }) => <WordCard word={item} learned={isLearned(item)} />}
         contentContainerClassName="gap-2 px-4 pb-4"
-        ListEmptyComponent={<AppText className="mt-8 text-center text-muted">Aucun mot à revoir. Bravo !</AppText>}
+        ListEmptyComponent={
+          <AppText className="mt-8 px-6 text-center text-muted">
+            {tab === "all" ? "Termine ta première leçon pour remplir ton vocabulaire." : "Aucun mot à revoir. Bravo !"}
+          </AppText>
+        }
       />
       <View className="px-4 pb-3 pt-1">
-        <Button label="Lancer une interro" icon="flash" iconPosition="left" onPress={() => router.push("/quiz")} />
+        {words.length < MIN_QUIZ_WORDS && (
+          <AppText variant="caption" className="mb-2 text-center text-muted">
+            Il faut au moins {MIN_QUIZ_WORDS} mots pour lancer une interro.
+          </AppText>
+        )}
+        <Button
+          label="Lancer une interro"
+          icon="flash"
+          iconPosition="left"
+          disabled={words.length < MIN_QUIZ_WORDS}
+          onPress={() => router.push("/quiz")}
+        />
       </View>
     </Screen>
   );

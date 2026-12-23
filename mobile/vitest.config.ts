@@ -3,7 +3,12 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@react-native-async-storage/async-storage": fileURLToPath(
+        new URL("./src/test/asyncStorageMock.ts", import.meta.url),
+      ),
+    },
   },
   test: {
     include: ["src/**/*.test.ts"],

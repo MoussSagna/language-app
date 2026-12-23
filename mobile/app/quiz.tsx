@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { FeedbackBanner } from "@/components/quiz/FeedbackBanner";
 import { QuizOption, type OptionState } from "@/components/quiz/QuizOption";
+import { ResultSummary } from "@/components/quiz/ResultSummary";
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
 import { Button } from "@/components/ui/Button";
@@ -11,11 +12,13 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { buildQuiz } from "@/features/quiz/buildQuiz";
 import { answer, isFinished, next, startQuiz } from "@/features/quiz/quizSession";
+import { useActivityStore } from "@/store/activityStore";
 import { useVocabStore } from "@/store/vocabStore";
 
 export default function QuizScreen() {
   const words = useVocabStore((s) => s.words);
   const recordAnswer = useVocabStore((s) => s.recordAnswer);
+  const recordActivity = useActivityStore((s) => s.record);
   // L'interro est figée au lancement de l'écran.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const questions = useMemo(() => buildQuiz(words, 5), []);
@@ -25,15 +28,12 @@ export default function QuizScreen() {
     return (
       <Screen className="bg-white px-5">
         <ScreenHeader title="Interro vocabulaire" back={false} />
-        <View className="flex-1 items-center justify-center gap-2">
-          <AppText variant="korean-xl" korean weight="bold">
-            잘했어요!
-          </AppText>
-          <AppText variant="title" weight="semibold">
-            {state.score} / {questions.length} bonnes réponses
-          </AppText>
-          <AppText className="text-center text-muted">Les mots ratés passent dans « À revoir ».</AppText>
-        </View>
+        <ResultSummary
+          passed={state.score >= Math.ceil(questions.length / 2)}
+          score={state.score}
+          total={questions.length}
+          message="Les mots ratés passent dans « À revoir »."
+        />
         <View className="pb-2">
           <Button label="Terminer" onPress={() => router.back()} />
         </View>
@@ -50,6 +50,13 @@ export default function QuizScreen() {
     if (option === question.answer) return "correct";
     if (option === state.selected) return "wrong";
     return "dimmed";
+  };
+
+  const goNext = () => {
+    if (state.index + 1 === questions.length) {
+      recordActivity({ kind: "quiz", label: "Interro de vocabulaire", score: state.score, total: questions.length });
+    }
+    setState(next);
   };
 
   const choose = (option: string) => {
@@ -93,7 +100,7 @@ export default function QuizScreen() {
         )}
       </View>
       <View className="px-5 pb-2">
-        <Button label="Suivant" icon="arrow-forward" disabled={!answered} onPress={() => setState(next)} />
+        <Button label="Suivant" icon="arrow-forward" disabled={!answered} onPress={goNext} />
       </View>
     </Screen>
   );

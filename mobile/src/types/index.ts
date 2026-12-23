@@ -1,20 +1,5 @@
-/** Un message du fil de conversation. */
-export type ChatMessage =
-  | { id: string; role: "user"; text: string }
-  | {
-      id: string;
-      role: "assistant";
-      korean: string;
-      romanization: string;
-      translation: string;
-      correction?: string | null;
-      newWords?: NewWord[];
-    };
-
-/** Mot nouveau signalé par Claude dans une réplique. */
+/** Mot à ajouter au vocabulaire (par exemple les mots d'une leçon terminée). */
 export type NewWord = { korean: string; romanization: string; french: string };
-
-export type AssistantMessage = Extract<ChatMessage, { role: "assistant" }>;
 
 /** Un mot du vocabulaire de l'apprenant. */
 export type VocabWord = {
@@ -53,4 +38,20 @@ export type Unit = {
   title: string;
   goal: string;
   lessons: Lesson[];
+  locked?: boolean;
+};
+
+/** Une activité d'apprentissage, enregistrée pour le suivi. */
+export type ActivityKind = "lesson" | "quiz" | "checkpoint";
+
+export type ActivityEvent = {
+  id: string;
+  kind: ActivityKind;
+  /** Date et heure ISO de l'activité. */
+  at: string;
+  /** Ce qui a été fait, par exemple le titre de la leçon. */
+  label: string;
+  /** Bonnes réponses, pour une interro ou un bilan. */
+  score?: number;
+  total?: number;
 };

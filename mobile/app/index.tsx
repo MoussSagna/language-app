@@ -18,15 +18,15 @@ export default function WelcomeScreen() {
             안녕
           </AppText>
           <AppText korean className="text-white/60" style={{ fontSize: 22, lineHeight: 30 }}>
-            한국어로 이야기해요
+            한국어 공부해요
           </AppText>
         </View>
 
         <AppText variant="hero" weight="bold" className="text-white">
-          Apprends le coréen en conversation
+          Suis ton apprentissage du coréen
         </AppText>
         <AppText className="mb-8 mt-3 text-lg leading-7 text-white/85">
-          Discute, pratique, progresse avec Claude, ton partenaire de conversation.
+          Leçons TOPIK, vocabulaire, interros et ta progression, jour après jour.
         </AppText>
 
         <Button label="Commencer" variant="light" icon="arrow-forward" onPress={() => router.replace("/programme")} />

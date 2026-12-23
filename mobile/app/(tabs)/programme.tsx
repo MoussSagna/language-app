@@ -4,11 +4,17 @@ import { UnitCard } from "@/components/program/UnitCard";
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
 import { Button } from "@/components/ui/Button";
-import { mockProgram } from "@/content/mock/program";
+import { programUnits } from "@/features/program/curriculumProgram";
 import { currentLesson } from "@/features/program/program";
+import { unit1 } from "@/content/curriculum/level1";
+import { useProgramStore } from "@/store/programStore";
 
 export default function ProgramScreen() {
-  const current = currentLesson(mockProgram);
+  const completedLessonIds = useProgramStore((state) => state.completedLessonIds);
+  const completedUnitIds = useProgramStore((state) => state.completedUnitIds);
+  const unlockedUnitIds = useProgramStore((state) => state.unlockedUnitIds);
+  const program = programUnits(completedLessonIds, unlockedUnitIds);
+  const current = currentLesson(program);
   return (
     <Screen edges={["top"]}>
       <ScrollView contentContainerClassName="gap-4 px-4 pb-6 pt-4">
@@ -32,12 +38,20 @@ export default function ProgramScreen() {
             <AppText variant="caption" className="mb-4 text-white/80">
               {current.lesson.theme}
             </AppText>
-            <Button label="Continuer la conversation" variant="light" icon="chatbubble-ellipses" onPress={() => router.push("/chat")} />
+            <Button label="Continuer la leçon" variant="light" icon="arrow-forward" onPress={() => router.push({ pathname: "/lesson/[lessonId]", params: { lessonId: current.lesson.id } })} />
           </View>
         )}
 
-        {mockProgram.map((unit, i) => (
-          <UnitCard key={unit.id} unit={unit} index={i} onLessonPress={() => router.push("/chat")} />
+        {!current && unit1.requiredLessonIds.every((id) => completedLessonIds.includes(id)) && !completedUnitIds.includes(unit1.id) && (
+          <View className="rounded-2xl bg-primary-soft p-4">
+            <AppText variant="title" weight="semibold">Le bilan de l’unité t’attend</AppText>
+            <AppText variant="caption" className="mb-4 mt-1 text-muted">Valide les acquis de l’unité pour ouvrir la suite du parcours.</AppText>
+            <Button label="Passer le bilan" icon="arrow-forward" onPress={() => router.push("/unit-checkpoint")} />
+          </View>
+        )}
+
+        {program.map((unit, i) => (
+          <UnitCard key={unit.id} unit={unit} index={i} onLessonPress={(lesson) => router.push({ pathname: "/lesson/[lessonId]", params: { lessonId: lesson.id } })} />
         ))}
       </ScrollView>
     </Screen>
