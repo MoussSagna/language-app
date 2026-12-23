@@ -31,6 +31,7 @@ export default function RootLayout() {
         <Stack.Screen name="lesson/[lessonId]" />
         <Stack.Screen name="lesson-practice/[lessonId]" />
         <Stack.Screen name="unit-checkpoint" />
+        <Stack.Screen name="interrogation" />
         <Stack.Screen name="quiz" options={{ presentation: "fullScreenModal" }} />
       </Stack>
     </>

@@ -11,6 +11,10 @@ export type VocabWord = {
   successCount: number;
   /** Nombre de mauvaises réponses en interro. */
   failCount: number;
+  /** Boîte de révision espacée (0 = à revoir tout de suite). Absente tant que le mot n'a jamais été interrogé. */
+  box?: number;
+  /** Jour de la prochaine révision, au format AAAA-MM-JJ. */
+  dueAt?: string;
 };
 
 /** Question à choix multiples de l'interro. */
@@ -42,7 +46,7 @@ export type Unit = {
 };
 
 /** Une activité d'apprentissage, enregistrée pour le suivi. */
-export type ActivityKind = "lesson" | "quiz" | "checkpoint";
+export type ActivityKind = "lesson" | "quiz" | "checkpoint" | "review";
 
 export type ActivityEvent = {
   id: string;

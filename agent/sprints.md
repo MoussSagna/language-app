@@ -102,14 +102,14 @@ Fini quand : chaque leçon se termine par ses exercices.
 
 Objectif : m'interroger sur mes mots dans les deux sens, et revoir chaque mot au bon moment.
 
-- [ ] Section « Interrogation » dans l'onglet Vocabulaire : on affiche un mot, je devine ce qu'il veut dire, puis je retourne la carte pour voir la réponse
-- [ ] Deux sens au choix : coréen → français et français → coréen (plus un mode « mélangé »)
-- [ ] Après avoir retourné la carte, je dis « Je savais » ou « À revoir » : le mot est compté réussi ou raté, comme dans l'interro
-- [ ] Choix des mots interrogés : tous mes mots, « À revoir » ou les mots d'une leçon
-- [ ] Résultat en fin de série (score) et activité enregistrée dans Progrès
-- [ ] Date de prochaine révision par mot (répétition espacée simple)
-- [ ] « À revoir » = mots dus aujourd'hui ; interro du jour proposée sur l'écran Programme
-- [ ] Objectif quotidien (par exemple 1 leçon ou 1 interro) visible dans Progrès
+- [x] Section « Interrogation » dans l'onglet Vocabulaire : on affiche un mot, je devine ce qu'il veut dire, puis je retourne la carte pour voir la réponse
+- [x] Deux sens au choix : coréen → français et français → coréen (plus un mode « mélangé »)
+- [x] Après avoir retourné la carte, je dis « Je savais » ou « À revoir » : le mot est compté réussi ou raté, comme dans l'interro
+- [x] Choix des mots interrogés : tous mes mots, « À revoir » ou les mots d'une leçon
+- [x] Résultat en fin de série (score) et activité enregistrée dans Progrès
+- [x] Date de prochaine révision par mot (répétition espacée simple)
+- [x] « À revoir » = mots dus aujourd'hui ; interro du jour proposée sur l'écran Programme
+- [x] Objectif quotidien (par exemple 1 leçon ou 1 interro) visible dans Progrès
 
 ## Sprint 7 — Audio · `v0.7.0`
 

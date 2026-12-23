@@ -46,12 +46,12 @@ export function lastSevenDays(events: ActivityEvent[], today: Date = new Date())
   });
 }
 
-/** Taux de bonnes réponses sur toutes les interros et bilans, entre 0 et 1, ou null s'il n'y en a pas. */
+/** Taux de bonnes réponses sur les interros, interrogations et bilans, entre 0 et 1, ou null s'il n'y en a pas. */
 export function quizSuccessRate(events: ActivityEvent[]): number | null {
   let score = 0;
   let total = 0;
   for (const e of events) {
-    if ((e.kind === "quiz" || e.kind === "checkpoint") && e.total) {
+    if ((e.kind === "quiz" || e.kind === "checkpoint" || e.kind === "review") && e.total) {
       score += e.score ?? 0;
       total += e.total;
     }
@@ -62,4 +62,11 @@ export function quizSuccessRate(events: ActivityEvent[]): number | null {
 /** Activités les plus récentes d'abord. */
 export function recentActivity(events: ActivityEvent[], limit = 10): ActivityEvent[] {
   return [...events].sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);
+}
+
+/** Objectif du jour : au moins une leçon, une interro ou une interrogation terminée aujourd'hui. */
+export function dailyGoal(events: ActivityEvent[], today: Date = new Date()): { done: boolean; count: number } {
+  const key = dayKey(today);
+  const count = events.filter((e) => dayKey(new Date(e.at)) === key).length;
+  return { done: count > 0, count };
 }

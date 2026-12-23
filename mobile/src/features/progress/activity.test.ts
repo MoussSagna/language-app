@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ActivityEvent } from "@/types";
-import { currentStreak, dayKey, lastSevenDays, quizSuccessRate, recentActivity } from "./activity";
+import { currentStreak, dailyGoal, dayKey, lastSevenDays, quizSuccessRate, recentActivity } from "./activity";
 
 const today = new Date(2026, 11, 23, 19, 0);
 const daysAgo = (n: number, hour = 12) => new Date(2026, 11, 23 - n, hour).toISOString();
@@ -51,5 +51,16 @@ describe("activity", () => {
   it("liste les activités récentes en premier", () => {
     const events = [ev(daysAgo(3)), ev(daysAgo(0)), ev(daysAgo(1))];
     expect(recentActivity(events, 2).map((e) => e.at)).toEqual([daysAgo(0), daysAgo(1)]);
+  });
+});
+
+describe("dailyGoal", () => {
+  it("est atteint dès qu'une activité a lieu aujourd'hui", () => {
+    expect(dailyGoal([ev(daysAgo(1))], today)).toEqual({ done: false, count: 0 });
+    expect(dailyGoal([ev(daysAgo(1)), ev(daysAgo(0, 9)), ev(daysAgo(0, 10), { kind: "review" })], today)).toEqual({ done: true, count: 2 });
+  });
+
+  it("compte les interrogations dans la réussite", () => {
+    expect(quizSuccessRate([ev(daysAgo(0), { kind: "review", score: 3, total: 4 })])).toBe(0.75);
   });
 });

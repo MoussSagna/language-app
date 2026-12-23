@@ -46,16 +46,17 @@ export default function VocabularyScreen() {
       <View className="px-4 pb-3 pt-1">
         {words.length < MIN_QUIZ_WORDS && (
           <AppText variant="caption" className="mb-2 text-center text-muted">
-            Il faut au moins {MIN_QUIZ_WORDS} mots pour lancer une interro.
+            Il faut au moins {MIN_QUIZ_WORDS} mots pour lancer une interro (choix multiple).
           </AppText>
         )}
-        <Button
-          label="Lancer une interro"
-          icon="flash"
-          iconPosition="left"
-          disabled={words.length < MIN_QUIZ_WORDS}
-          onPress={() => router.push("/quiz")}
-        />
+        <View className="flex-row gap-3">
+          <View className="flex-1">
+            <Button label="Interrogation" icon="albums" iconPosition="left" variant="light" disabled={words.length === 0} onPress={() => router.push("/interrogation")} />
+          </View>
+          <View className="flex-1">
+            <Button label="Interro" icon="flash" iconPosition="left" disabled={words.length < MIN_QUIZ_WORDS} onPress={() => router.push("/quiz")} />
+          </View>
+        </View>
       </View>
     </Screen>
   );

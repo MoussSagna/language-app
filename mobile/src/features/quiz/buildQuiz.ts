@@ -15,7 +15,7 @@ export function buildQuiz(
   count = 5,
   random: RandomFn = Math.random,
 ): QuizQuestion[] {
-  const toReview = shuffle(words.filter(needsReview), random);
+  const toReview = shuffle(words.filter((w) => needsReview(w)), random);
   const others = shuffle(words.filter((w) => !needsReview(w)), random);
   const picked = [...toReview, ...others].slice(0, count);
 
