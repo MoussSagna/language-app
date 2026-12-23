@@ -53,4 +53,5 @@ export type Unit = {
   title: string;
   goal: string;
   lessons: Lesson[];
+  locked?: boolean;
 };
