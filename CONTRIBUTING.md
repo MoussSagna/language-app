@@ -5,7 +5,7 @@
 - `main` : la prod. On n'y commite jamais directement.
 - `dev` : la branche d'intégration. On n'y commite jamais directement non plus.
 - Une branche de travail par tâche, créée depuis `dev` :
-  - `feature/<nom>` pour une fonctionnalité (ex. `feature/chat-screen`)
+  - `feature/<nom>` pour une fonctionnalité (ex. `feature/progress-screen`)
   - `fix/<nom>` pour une correction
   - `chore/<nom>` pour l'outillage, la doc, la config
 - Chaque branche est intégrée dans `dev` par une pull request.
@@ -39,7 +39,7 @@ Tant qu'on est en `0.x`, l'app est en construction.
 
 ## Tests
 
-- Tests unitaires avec [Vitest](https://vitest.dev/), dans l'app et dans le backend (`npm test`).
+- Tests unitaires avec [Vitest](https://vitest.dev/), dans `mobile/` (`npm test`).
 - Chaque PR vers `dev` doit passer les tests.
 - La logique (appel au proxy, prompt, vocabulaire, interro) vit dans des fonctions et des hooks testables ;
   les composants d'interface restent fins.

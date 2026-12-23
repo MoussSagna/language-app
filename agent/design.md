@@ -12,7 +12,7 @@ tout se fait avec le pouce (actions principales en bas de l'écran).
 | `primary-soft` | `#EEE8FE` | Puces (« Conversation · Niveau A2 »), onglet sélectionné, boutons lecture |
 | `ink` | `#1D1B2C` | Texte principal |
 | `muted` | `#6E6A85` | Romanisation, sous-titres, texte secondaire |
-| `surface` | `#F4F2FA` | Bulles de Claude, cartes, champs |
+| `surface` | `#F4F2FA` | Cartes, exemples, champs |
 | `line` | `#E6E2F3` | Bordures (options d'interro, champs) |
 | `success` | `#2FA36B` | Mot appris, bonne réponse |
 | `success-soft` | `#E7F6EE` | Fond du message « Bonne réponse ! » |
@@ -38,11 +38,8 @@ L'écran d'accueil utilise un dégradé du violet nuit (`#2A2140`) vers le viole
 ## Formes et composants
 
 - Rayons : bulles et cartes `rounded-2xl` (16), boutons principaux `rounded-2xl`, puces et micro `rounded-full`.
-- Bulle de Claude : avatar rond à gauche, fond `surface`, coréen + romanisation en `muted`, bouton lecture ▶ violet.
-- Bulle de l'apprenant : alignée à droite, fond `primary`, texte blanc.
-- Sous le fil : puces « Je n'ai pas compris » et « Aide ».
-- Barre de saisie : bouton `+`, champ « Écrire en coréen… », bouton micro rond violet.
-- Traduction : panneau du bas (bottom sheet) avec la dernière réplique, sa traduction et « Compris ! ».
 - Vocabulaire : onglets segmentés « Mes mots » / « À revoir », cartes mot + romanisation + traduction, bouton lecture et coche verte, bouton « Lancer une interro ».
 - Interro : barre de progression + compteur `3 / 5`, carte du mot avec lecture, 4 options, retour vert ou rouge, bouton « Suivant → ».
-- Barre d'onglets : Chat, Vocabulaire, Progrès, Profil (icônes au trait, actif en violet).
+- Leçon : carte d'objectif violet clair, sections avec exemples (coréen, traduction, contexte), mots, grammaire, bouton « Terminer la leçon ».
+- Progrès : carte violette avec la série (flamme) et les 7 derniers jours, tuiles de statistiques deux par deux, progression de l'unité, activité récente.
+- Barre d'onglets : Programme, Vocabulaire, Progrès (icônes au trait, actif en violet).

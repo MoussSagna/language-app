@@ -5,6 +5,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Modifié
+
+- Changement de cap : Chingu devient une app de suivi d'apprentissage. Onglets Programme, Vocabulaire et Progrès ; l'accueil est mis à jour.
+- Le vocabulaire démarre vide et se remplit avec les mots des leçons terminées.
+
+### Ajouté
+
+- Écran Progrès : série de jours d'affilée, 7 derniers jours, leçons terminées, mots appris et à revoir, réussite aux interros, unité en cours, activité récente.
+- Sauvegarde sur le téléphone du programme, du vocabulaire et de l'historique d'activité (Zustand `persist` + AsyncStorage).
+- Les interros et les bilans d'unité enregistrent leur score.
+
+### Supprimé
+
+- Le chat, le proxy Vercel (`backend/`), la clé API et l'onglet Profil.
+- Les fichiers en double : `pnpm-lock.yaml`, `package.json` vide à la racine, `.vscode/`.
+
 ## [0.2.0] - 2026-12-21
 
 ### Ajouté

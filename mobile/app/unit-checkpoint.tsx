@@ -8,6 +8,7 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { QuizOption, type OptionState } from "@/components/quiz/QuizOption";
 import { unit1, validatedExercises } from "@/content/curriculum/level1";
+import { useActivityStore } from "@/store/activityStore";
 import { useProgramStore } from "@/store/programStore";
 
 const questions = validatedExercises.filter((exercise) => unit1.checkpointExerciseIds.includes(exercise.id) && exercise.type === "multiple-choice");
@@ -19,6 +20,7 @@ export default function UnitCheckpointScreen() {
   const [selected, setSelected] = useState<string | null>(null);
   const [result, setResult] = useState<number | null>(null);
   const completeUnit = useProgramStore((state) => state.completeUnit);
+  const recordActivity = useActivityStore((state) => state.record);
   const completedLessonIds = useProgramStore((state) => state.completedLessonIds);
   const lessonsReady = unit1.requiredLessonIds.every((id) => completedLessonIds.includes(id));
   const question = questions[index];
@@ -50,6 +52,7 @@ export default function UnitCheckpointScreen() {
     const nextScore = score + (correct ? 1 : 0);
     if (index + 1 === questions.length) {
       setResult(nextScore);
+      recordActivity({ kind: "checkpoint", label: `Bilan · ${unit1.title}`, score: nextScore, total: questions.length });
       if (nextScore >= passingScore) completeUnit(unit1.id);
       return;
     }

@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, Tabs } from "expo-router";
+import { Tabs } from "expo-router";
 import { colors } from "@/theme/colors";
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -22,20 +22,9 @@ export default function TabsLayout() {
         tabBarStyle: { borderTopColor: colors.line, height: 64, paddingTop: 6 },
       }}
     >
-      <Tabs.Screen
-        name="discussion"
-        options={{ title: "Chat", tabBarIcon: icon("chatbubble-outline") }}
-        listeners={{
-          // Le chat s'ouvre en plein écran, au-dessus des onglets.
-          tabPress: (e) => {
-            e.preventDefault();
-            router.push("/chat");
-          },
-        }}
-      />
-      <Tabs.Screen name="vocabulaire" options={{ title: "Vocabulaire", tabBarIcon: icon("book-outline") }} />
       <Tabs.Screen name="programme" options={{ title: "Programme", tabBarIcon: icon("map-outline") }} />
-      <Tabs.Screen name="profil" options={{ title: "Profil", tabBarIcon: icon("person-outline") }} />
+      <Tabs.Screen name="vocabulaire" options={{ title: "Vocabulaire", tabBarIcon: icon("book-outline") }} />
+      <Tabs.Screen name="progres" options={{ title: "Progrès", tabBarIcon: icon("stats-chart-outline") }} />
     </Tabs>
   );
 }
