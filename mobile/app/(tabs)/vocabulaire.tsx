@@ -8,7 +8,7 @@ import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SegmentedTabs } from "@/components/vocab/SegmentedTabs";
 import { WordCard } from "@/components/vocab/WordCard";
 import { MIN_QUIZ_WORDS } from "@/features/quiz/buildQuiz";
-import { wordsToReview } from "@/features/vocab/vocab";
+import { isLearned, wordsToReview } from "@/features/vocab/vocab";
 import { useVocabStore } from "@/store/vocabStore";
 
 type Tab = "all" | "review";
@@ -35,7 +35,7 @@ export default function VocabularyScreen() {
       <FlatList
         data={shown}
         keyExtractor={(w) => w.id}
-        renderItem={({ item }) => <WordCard word={item} />}
+        renderItem={({ item }) => <WordCard word={item} learned={isLearned(item)} />}
         contentContainerClassName="gap-2 px-4 pb-4"
         ListEmptyComponent={
           <AppText className="mt-8 px-6 text-center text-muted">

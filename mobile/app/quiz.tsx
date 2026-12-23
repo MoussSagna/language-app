@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { FeedbackBanner } from "@/components/quiz/FeedbackBanner";
 import { QuizOption, type OptionState } from "@/components/quiz/QuizOption";
+import { ResultSummary } from "@/components/quiz/ResultSummary";
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
 import { Button } from "@/components/ui/Button";
@@ -27,15 +28,12 @@ export default function QuizScreen() {
     return (
       <Screen className="bg-white px-5">
         <ScreenHeader title="Interro vocabulaire" back={false} />
-        <View className="flex-1 items-center justify-center gap-2">
-          <AppText variant="korean-xl" korean weight="bold">
-            잘했어요!
-          </AppText>
-          <AppText variant="title" weight="semibold">
-            {state.score} / {questions.length} bonnes réponses
-          </AppText>
-          <AppText className="text-center text-muted">Les mots ratés passent dans « À revoir ».</AppText>
-        </View>
+        <ResultSummary
+          passed={state.score >= Math.ceil(questions.length / 2)}
+          score={state.score}
+          total={questions.length}
+          message="Les mots ratés passent dans « À revoir »."
+        />
         <View className="pb-2">
           <Button label="Terminer" onPress={() => router.back()} />
         </View>
