@@ -29,7 +29,7 @@ describe("buildQuiz", () => {
   });
 
   it("met les mots à revoir en premier", () => {
-    const reviewCount = mockVocab.filter(needsReview).length;
+    const reviewCount = mockVocab.filter((w) => needsReview(w)).length;
     const quiz = buildQuiz(mockVocab, 5, seeded(3));
     expect(quiz.slice(0, reviewCount).every((q) => needsReview(q.word))).toBe(true);
   });

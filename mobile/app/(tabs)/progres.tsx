@@ -6,7 +6,7 @@ import { AppText } from "@/components/ui/AppText";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Screen } from "@/components/ui/Screen";
 import { lessons, unit1 } from "@/content/curriculum/level1";
-import { currentStreak, lastSevenDays, quizSuccessRate, recentActivity } from "@/features/progress/activity";
+import { currentStreak, dailyGoal, lastSevenDays, quizSuccessRate, recentActivity } from "@/features/progress/activity";
 import { isLearned, wordsToReview } from "@/features/vocab/vocab";
 import { useActivityStore } from "@/store/activityStore";
 import { useProgramStore } from "@/store/programStore";
@@ -18,6 +18,7 @@ const kindIcon: Record<ActivityEvent["kind"], keyof typeof Ionicons.glyphMap> = 
   lesson: "book",
   quiz: "flash",
   checkpoint: "ribbon",
+  review: "albums",
 };
 
 function formatDate(iso: string): string {
@@ -33,6 +34,7 @@ export default function ProgressScreen() {
   const rate = quizSuccessRate(events);
   const doneInUnit = unit1.lessonIds.filter((id) => completedLessonIds.includes(id)).length;
   const recent = recentActivity(events, 8);
+  const goal = dailyGoal(events);
 
   return (
     <Screen edges={["top"]}>
@@ -63,13 +65,25 @@ export default function ProgressScreen() {
           </View>
         </View>
 
+        <View className={`flex-row items-center gap-3 rounded-2xl px-4 py-3 ${goal.done ? "bg-success-soft" : "border border-line bg-white"}`}>
+          <Ionicons name={goal.done ? "checkmark-circle" : "radio-button-off"} size={28} color={goal.done ? colors.success : colors.primary} />
+          <View className="flex-1">
+            <AppText weight="semibold">Objectif du jour</AppText>
+            <AppText variant="caption" className="text-muted">
+              {goal.done
+                ? `Atteint : ${goal.count} ${goal.count > 1 ? "activités" : "activité"} aujourd’hui.`
+                : "Une leçon, une interro ou une interrogation aujourd’hui."}
+            </AppText>
+          </View>
+        </View>
+
         <View className="flex-row gap-3">
           <StatTile icon="book-outline" value={`${completedLessonIds.length}`} label="leçons terminées" />
           <StatTile icon="checkmark-circle-outline" value={`${words.filter(isLearned).length} / ${words.length}`} label="mots appris" />
         </View>
         <View className="flex-row gap-3">
           <StatTile icon="refresh-outline" value={`${wordsToReview(words).length}`} label="mots à revoir" />
-          <StatTile icon="flash-outline" value={rate === null ? "—" : `${Math.round(rate * 100)} %`} label="réussite aux interros" />
+          <StatTile icon="flash-outline" value={rate === null ? "—" : `${Math.round(rate * 100)} %`} label="réussite aux révisions" />
         </View>
 
         <View className="rounded-2xl border border-line bg-white p-4">

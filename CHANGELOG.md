@@ -5,6 +5,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Ajouté
+
+- Interrogation des mots : une carte montre un mot, je devine sa traduction, je retourne la carte et je dis « Je savais » ou « À revoir ». Sens coréen → français, français → coréen ou mélangé ; mots à revoir, tous les mots ou ceux d'une leçon.
+- Révisions espacées (boîtes de Leitner) : chaque réponse programme la prochaine révision du mot (aujourd'hui, 1, 3, 7, 14 puis 30 jours).
+- Carte « Révision du jour » sur l'écran Programme et objectif du jour dans Progrès.
+
+### Modifié
+
+- « À revoir » contient les mots dont la révision est due aujourd'hui ; un mot est appris à partir de la boîte 3.
+- Le taux de réussite de Progrès compte aussi les interrogations.
+
 ## [0.5.0] - 2026-12-23
 
 ### Ajouté

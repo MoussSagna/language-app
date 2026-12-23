@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { programUnits } from "@/features/program/curriculumProgram";
 import { currentLesson } from "@/features/program/program";
 import { unit1 } from "@/content/curriculum/level1";
+import { wordsToReview } from "@/features/vocab/vocab";
 import { useProgramStore } from "@/store/programStore";
+import { useVocabStore } from "@/store/vocabStore";
 
 export default function ProgramScreen() {
   const completedLessonIds = useProgramStore((state) => state.completedLessonIds);
@@ -15,6 +17,7 @@ export default function ProgramScreen() {
   const unlockedUnitIds = useProgramStore((state) => state.unlockedUnitIds);
   const program = programUnits(completedLessonIds, unlockedUnitIds);
   const current = currentLesson(program);
+  const dueCount = wordsToReview(useVocabStore((state) => state.words)).length;
   return (
     <Screen edges={["top"]}>
       <ScrollView contentContainerClassName="gap-4 px-4 pb-6 pt-4">
@@ -39,6 +42,22 @@ export default function ProgramScreen() {
               {current.lesson.theme}
             </AppText>
             <Button label="Continuer la leçon" variant="light" icon="arrow-forward" onPress={() => router.push({ pathname: "/lesson/[lessonId]", params: { lessonId: current.lesson.id } })} />
+          </View>
+        )}
+
+        {dueCount > 0 && (
+          <View className="flex-row items-center gap-3 rounded-2xl bg-primary-soft p-4">
+            <View className="flex-1">
+              <AppText variant="caption" weight="semibold" className="text-primary">
+                Révision du jour
+              </AppText>
+              <AppText weight="semibold">
+                {dueCount} {dueCount > 1 ? "mots à revoir" : "mot à revoir"} aujourd’hui
+              </AppText>
+            </View>
+            <View className="w-32">
+              <Button label="Réviser" icon="albums" iconPosition="left" onPress={() => router.push({ pathname: "/interrogation", params: { source: "due" } })} />
+            </View>
           </View>
         )}
 

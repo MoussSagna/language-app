@@ -43,7 +43,7 @@ Trois stores Zustand, chacun sauvegardé avec `persist` + AsyncStorage :
 | Store | Clé | Contenu |
 |---|---|---|
 | `programStore` | `chingu-program` | Leçons et unités terminées, unités débloquées |
-| `vocabStore` | `chingu-vocab` | Mots appris, compteurs de réussites et d'échecs |
+| `vocabStore` | `chingu-vocab` | Mots appris, compteurs de réussites et d'échecs, boîte et date de prochaine révision (`box`, `dueAt`) |
 | `activityStore` | `chingu-activity` | Historique : leçons, interros et bilans, avec date et score |
 
 Terminer une leçon ajoute ses mots au vocabulaire et enregistre une activité. Les interros et les bilans enregistrent leur score.
