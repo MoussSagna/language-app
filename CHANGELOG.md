@@ -5,6 +5,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.5.0] - 2026-12-23
+
 ### Ajouté
 
 - Exercices jouables à la fin de chaque leçon : choix multiple, texte à trous, réponse courte et traduction, avec la bonne réponse et l'explication après chaque essai.
@@ -15,7 +17,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - Une leçon n'est validée qu'avec 80 % de bonnes réponses à ses exercices ; le score est enregistré dans l'activité.
 
-## [0.4.1] - 2026-12-23
+## [0.4.1] - 2026-12-23 (non publiée, incluse dans 0.5.0)
 
 ### Modifié
 
