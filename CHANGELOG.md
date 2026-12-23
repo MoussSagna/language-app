@@ -5,6 +5,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.4.1] - 2026-12-23
+
 ### Modifié
 
 - Écrans alignés sur la maquette : Leçon (objectifs, exemples, mots et grammaire en cartes), Bilan d'unité (même mise en page que l'interro), écran de résultat commun à l'interro et au bilan.
@@ -14,6 +16,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
+- Programme TOPIK I : référentiel (`docs/KOREAN_CURRICULUM.md`), schémas de contenu validés avec Zod, 1re unité « Sons et premières rencontres » (5 leçons), écran Leçon et bilan d'unité qui débloque la suite.
 - Écran Progrès : série de jours d'affilée, 7 derniers jours, leçons terminées, mots appris et à revoir, réussite aux interros, unité en cours, activité récente.
 - Sauvegarde sur le téléphone du programme, du vocabulaire et de l'historique d'activité (Zustand `persist` + AsyncStorage).
 - Les interros et les bilans d'unité enregistrent leur score.
