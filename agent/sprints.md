@@ -91,9 +91,10 @@ Fini quand : posés côte à côte, les écrans et la maquette ont le même styl
 
 Objectif : pratiquer dans chaque leçon, pas seulement lire.
 
-- [ ] Jouer les exercices des leçons : QCM, texte à trous, réponse courte, traduction
-- [ ] Correction tolérante (variantes acceptées, normalisation)
-- [ ] Score par leçon enregistré dans l'activité, leçon validée à 80 %
+- [x] Jouer les exercices des leçons : QCM, texte à trous, réponse courte, traduction
+- [x] Correction tolérante (majuscules, accents, espaces, ponctuation finale, variantes acceptées)
+- [x] Score par leçon enregistré dans l'activité, leçon validée à 80 %
+- [x] 3 à 4 exercices par leçon de l'unité 1
 
 Fini quand : chaque leçon se termine par ses exercices.
 

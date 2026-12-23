@@ -10,6 +10,7 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { WordCard } from "@/components/vocab/WordCard";
 import { examples, grammarRules, lessons, unit1 } from "@/content/curriculum/level1";
+import { exercisesForLesson } from "@/features/exercises/lessonExercises";
 import { wordsForLesson } from "@/features/program/lessonWords";
 import { useProgramStore } from "@/store/programStore";
 import { colors } from "@/theme/colors";
@@ -39,6 +40,7 @@ export default function LessonScreen() {
   const lessonWords = wordsForLesson(lesson.id);
   const lessonGrammar = grammarRules.filter((rule) => lesson.grammarRuleIds.includes(rule.id));
   const isFinalLesson = lesson.id === unit1.lessonIds.at(-1);
+  const exerciseCount = exercisesForLesson(lesson.id).length;
   const finish = () => {
     completeLesson(lesson.id);
     if (isFinalLesson) router.push("/unit-checkpoint");
@@ -94,11 +96,17 @@ export default function LessonScreen() {
         ))}
       </ScrollView>
       <View className="border-t border-line bg-white px-5 pb-2 pt-3">
-        <Button
-          label={done ? "Revenir au programme" : isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"}
-          icon={done ? "arrow-forward" : "checkmark"}
-          onPress={done ? () => router.replace("/(tabs)/programme") : finish}
-        />
+        {done ? (
+          <Button label="Revenir au programme" icon="arrow-forward" onPress={() => router.replace("/(tabs)/programme")} />
+        ) : exerciseCount > 0 ? (
+          <Button
+            label={`Passer aux exercices (${exerciseCount})`}
+            icon="arrow-forward"
+            onPress={() => router.push({ pathname: "/lesson-practice/[lessonId]", params: { lessonId: lesson.id } })}
+          />
+        ) : (
+          <Button label={isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"} icon="checkmark" onPress={finish} />
+        )}
       </View>
     </Screen>
   );

@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Ajouté
+
+- Exercices jouables à la fin de chaque leçon : choix multiple, texte à trous, réponse courte et traduction, avec la bonne réponse et l'explication après chaque essai.
+- Correction tolérante : majuscules, accents, espaces et ponctuation finale ne comptent pas, plusieurs réponses acceptées.
+- 3 à 4 exercices par leçon dans l'unité 1.
+
+### Modifié
+
+- Une leçon n'est validée qu'avec 80 % de bonnes réponses à ses exercices ; le score est enregistré dans l'activité.
+
 ## [0.4.1] - 2026-12-23
 
 ### Modifié

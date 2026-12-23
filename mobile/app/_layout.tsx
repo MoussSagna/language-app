@@ -29,6 +29,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ contentStyle: { backgroundColor: "#2A2140" } }} />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[lessonId]" />
+        <Stack.Screen name="lesson-practice/[lessonId]" />
         <Stack.Screen name="unit-checkpoint" />
         <Stack.Screen name="quiz" options={{ presentation: "fullScreenModal" }} />
       </Stack>

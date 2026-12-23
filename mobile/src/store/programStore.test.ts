@@ -25,4 +25,9 @@ describe("programStore.completeLesson", () => {
     expect(useActivityStore.getState().events).toHaveLength(1);
     expect(useVocabStore.getState().words).toHaveLength(3);
   });
+
+  it("enregistre le score des exercices de la leçon", () => {
+    useProgramStore.getState().completeLesson("l1-name", { score: 4, total: 4 });
+    expect(useActivityStore.getState().events[0]).toMatchObject({ kind: "lesson", score: 4, total: 4 });
+  });
 });
