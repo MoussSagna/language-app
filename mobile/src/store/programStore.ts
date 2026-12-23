@@ -11,7 +11,7 @@ type ProgramState = {
   completedUnitIds: string[];
   unlockedUnitIds: string[];
   /** Termine une leçon : ses mots rejoignent le vocabulaire et l'activité est enregistrée. */
-  completeLesson: (lessonId: string) => void;
+  completeLesson: (lessonId: string, result?: { score: number; total: number }) => void;
   completeUnit: (unitId: string) => void;
 };
 
@@ -21,12 +21,12 @@ export const useProgramStore = create<ProgramState>()(
       completedLessonIds: [],
       completedUnitIds: [],
       unlockedUnitIds: [unit1.id],
-      completeLesson: (lessonId) => {
+      completeLesson: (lessonId, result) => {
         if (get().completedLessonIds.includes(lessonId)) return;
         set((state) => ({ completedLessonIds: [...state.completedLessonIds, lessonId] }));
         useVocabStore.getState().addWords(wordsForLesson(lessonId));
         const title = lessons.find((l) => l.id === lessonId)?.title ?? lessonId;
-        useActivityStore.getState().record({ kind: "lesson", label: title });
+        useActivityStore.getState().record({ kind: "lesson", label: title, ...result });
       },
       completeUnit: (unitId) =>
         set((state) => ({

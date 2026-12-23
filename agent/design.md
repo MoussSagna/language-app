@@ -41,6 +41,7 @@ L'écran d'accueil utilise un dégradé du violet nuit (`#2A2140`) vers le viole
 - Vocabulaire : onglets segmentés « Mes mots » / « À revoir », cartes mot + romanisation + traduction, bouton lecture et coche verte, bouton « Lancer une interro ».
 - Interro : barre de progression + compteur `3 / 5`, carte du mot avec lecture, 4 options, retour vert ou rouge, bouton « Suivant → ».
 - Leçon : pastille « TOPIK I · Unité · durée », titre centré, carte Objectifs violet clair, exemples en `ExampleCard` (coréen, romanisation, écoute, traduction, contexte), mots en `WordCard` sans coche, grammaire en `GrammarCard`, bouton fixé en bas.
+- Exercices de leçon : même mise en page que l'interro ; pastille du type d'exercice dans la carte de question, `QuizOption` pour les choix, `AnswerInput` pour les réponses libres, bouton « Vérifier » puis « Suivant ».
 - Bilan d'unité : même mise en page que l'interro (barre + « 1 / 5 », question en carte grise, `QuizOption`, `ExplanationBanner`, « Suivant »).
 - Résultat d'interro et de bilan : `ResultSummary` (pastille trophée ou recommencer, 잘했어요!, score avec barre).
 - Romanisation : `features/vocab/romanize.ts` (romanisation révisée simplifiée) quand le contenu n'en fournit pas.
