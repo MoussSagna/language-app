@@ -40,7 +40,7 @@ Objectif : une vraie conversation en coréen, par écrit.
 - [x] Prompt système : niveau, erreurs fréquentes, mots connus, façon de mener la leçon
 - [x] Réponse structurée : coréen, romanisation, traduction, correction, mots nouveaux
 - [x] Tests Vitest du backend (client Claude simulé)
-- [ ] Déploiement Vercel, variables `ANTHROPIC_API_KEY` et `APP_TOKEN`
+- [x] Déploiement Vercel, variables `ANTHROPIC_API_KEY` et `APP_TOKEN`
 - [x] App : `services/chatApi.ts`, store de conversation, états de chargement et d'erreur
 - [x] Affichage de la correction sous ma bulle quand je me trompe
 
@@ -50,13 +50,13 @@ Fini quand : je discute avec Claude depuis le téléphone et la clé n'est jamai
 
 Objectif : apprendre en suivant un vrai programme, pas seulement en discutant.
 
-- [ ] Format du contenu : unité (titre, objectif), leçon (thème, mots, grammaire, scénario, phrases modèles)
-- [ ] Contenu de la 1re unité de TOPIK I (environ 5 leçons), rédigé avec Claude puis relu
-- [ ] Validation du contenu par un schéma Zod + test Vitest qui charge tout le programme
-- [ ] Écran Programme branché sur le contenu : unités, leçons, verrouillage et progression
-- [ ] Écran de leçon : présentation des mots et de la grammaire, puis « Commencer la conversation »
-- [ ] Le prompt système reçoit la leçon en cours : Claude fait pratiquer ses mots et sa grammaire
-- [ ] Bilan d'unité qui débloque l'unité suivante
+- [x] Format du contenu : unité (titre, objectif), leçon (thème, mots, grammaire, scénario, phrases modèles)
+- [ ] Relecture pédagogique de la 1re unité de TOPIK I (5 leçons ; contenus rédigés, statut `review-needed`)
+- [x] Validation du contenu par un schéma Zod + test Vitest qui charge tout le programme
+- [x] Écran Programme branché sur le contenu : unités, leçons, verrouillage et progression
+- [x] Écran de leçon : présentation des mots et de la grammaire, puis « Commencer la conversation »
+- [x] Le prompt système reçoit la leçon en cours : Claude fait pratiquer ses mots et sa grammaire
+- [x] Bilan d'unité qui débloque l'unité suivante
 - [ ] Contenu des unités suivantes de TOPIK I, au fil des sprints
 
 Fini quand : je suis la 1re unité de bout en bout, leçon par leçon.

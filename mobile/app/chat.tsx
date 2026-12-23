@@ -10,9 +10,10 @@ import { Screen } from "@/components/ui/Screen";
 import { Avatar } from "@/components/ui/Avatar";
 import { Chip } from "@/components/ui/Chip";
 import { IconButton } from "@/components/ui/IconButton";
-import { mockProgram } from "@/content/mock/program";
+import { programUnits } from "@/features/program/curriculumProgram";
 import { currentLesson } from "@/features/program/program";
 import { useChatStore } from "@/store/chatStore";
+import { useProgramStore } from "@/store/programStore";
 import { colors } from "@/theme/colors";
 
 const soon = (what: string) => Alert.alert("Bientôt", `${what} arrive dans un prochain sprint.`);
@@ -25,7 +26,12 @@ export default function ChatScreen() {
   const lastAssistant = useChatStore((s) => s.lastAssistantMessage);
   const [showTranslation, setShowTranslation] = useState(false);
   const listRef = useRef<FlatList>(null);
-  const lesson = currentLesson(mockProgram);
+  const completedLessonIds = useProgramStore((state) => state.completedLessonIds);
+  const unlockedUnitIds = useProgramStore((state) => state.unlockedUnitIds);
+  const activeLessonId = useProgramStore((state) => state.activeLessonId);
+  const program = programUnits(completedLessonIds, unlockedUnitIds);
+  const lesson = program.flatMap((unit) => unit.lessons.map((item) => ({ unit, lesson: item }))).find(({ lesson: item }) => item.id === activeLessonId)
+    ?? currentLesson(program);
 
   return (
     <Screen>

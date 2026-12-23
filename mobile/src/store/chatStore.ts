@@ -1,13 +1,14 @@
 import { create } from "zustand";
 import { learnerProfile } from "@/config/learner";
 import { mockConversation } from "@/content/mock/conversation";
-import { mockProgram } from "@/content/mock/program";
+import { programUnits } from "@/features/program/curriculumProgram";
 import { currentLesson } from "@/features/program/program";
 import { ChatApiError, lessonContext } from "@/services/chatApi";
 import { sendChat } from "@/services/chatService";
 import type { AssistantMessage, ChatMessage } from "@/types";
 import { createId } from "@/utils/id";
 import { useVocabStore } from "./vocabStore";
+import { useProgramStore } from "./programStore";
 
 type ChatState = {
   messages: ChatMessage[];
@@ -28,7 +29,10 @@ export const useChatStore = create<ChatState>((set, get) => ({
     const history: ChatMessage[] = [...get().messages, { id: createId("m"), role: "user", text: trimmed }];
     set({ messages: history, isSending: true, error: null });
 
-    const current = currentLesson(mockProgram);
+    const progress = useProgramStore.getState();
+    const units = programUnits(progress.completedLessonIds, progress.unlockedUnitIds);
+    const current = units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson }))).find(({ lesson }) => lesson.id === progress.activeLessonId)
+      ?? currentLesson(units);
     const knownWords = useVocabStore.getState().words.map((w) => w.korean);
     try {
       const reply = await sendChat(history, {
