@@ -11,7 +11,6 @@ export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const lesson = lessons.find((item) => item.id === lessonId);
   const completeLesson = useProgramStore((state) => state.completeLesson);
-  const setActiveLesson = useProgramStore((state) => state.setActiveLesson);
   if (!lesson) return <Screen><ScreenHeader title="Leçon introuvable" /><AppText className="px-5 text-muted">Cette leçon n’existe pas dans le programme publié.</AppText></Screen>;
 
   const lessonExamples = examples.filter((example) => lesson.sections.some((section) => section.exampleIds?.includes(example.id)));
@@ -47,8 +46,7 @@ export default function LessonScreen() {
         ))}
         {lessonWords.length > 0 && <View className="gap-2"><AppText variant="title" weight="semibold">Mots de la leçon</AppText>{lessonWords.map((word) => <AppText key={word.id} korean>{word.lemma} · {word.translations.map((translation) => translation.text).join(", ")}</AppText>)}</View>}
         {lessonGrammar.map((rule) => <View key={rule.id} className="gap-2 rounded-2xl border border-line p-4"><AppText variant="title" weight="semibold">Grammaire · {rule.title}</AppText><AppText>{rule.explanationFr}</AppText>{rule.formation.map((form) => <AppText key={form} variant="caption" className="text-muted">• {form}</AppText>)}</View>)}
-        <Button label="Commencer la conversation" icon="chatbubble-ellipses" onPress={() => { setActiveLesson(lesson.id); router.push("/chat"); }} />
-        <Button label={isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"} variant="light" onPress={finish} />
+        <Button label={isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"} icon="checkmark" onPress={finish} />
       </ScrollView>
     </Screen>
   );

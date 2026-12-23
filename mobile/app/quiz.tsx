@@ -11,11 +11,13 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { buildQuiz } from "@/features/quiz/buildQuiz";
 import { answer, isFinished, next, startQuiz } from "@/features/quiz/quizSession";
+import { useActivityStore } from "@/store/activityStore";
 import { useVocabStore } from "@/store/vocabStore";
 
 export default function QuizScreen() {
   const words = useVocabStore((s) => s.words);
   const recordAnswer = useVocabStore((s) => s.recordAnswer);
+  const recordActivity = useActivityStore((s) => s.record);
   // L'interro est figée au lancement de l'écran.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const questions = useMemo(() => buildQuiz(words, 5), []);
@@ -50,6 +52,13 @@ export default function QuizScreen() {
     if (option === question.answer) return "correct";
     if (option === state.selected) return "wrong";
     return "dimmed";
+  };
+
+  const goNext = () => {
+    if (state.index + 1 === questions.length) {
+      recordActivity({ kind: "quiz", label: "Interro de vocabulaire", score: state.score, total: questions.length });
+    }
+    setState(next);
   };
 
   const choose = (option: string) => {
@@ -93,7 +102,7 @@ export default function QuizScreen() {
         )}
       </View>
       <View className="px-5 pb-2">
-        <Button label="Suivant" icon="arrow-forward" disabled={!answered} onPress={() => setState(next)} />
+        <Button label="Suivant" icon="arrow-forward" disabled={!answered} onPress={goNext} />
       </View>
     </Screen>
   );

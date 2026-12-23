@@ -3,6 +3,8 @@ import { shuffle, type RandomFn } from "@/utils/random";
 import { needsReview } from "@/features/vocab/vocab";
 
 export const OPTIONS_PER_QUESTION = 4;
+/** En dessous, les questions n'auraient pas assez de choix. */
+export const MIN_QUIZ_WORDS = OPTIONS_PER_QUESTION;
 
 /**
  * Construit une interro : les mots à revoir passent en premier, puis les autres au hasard.

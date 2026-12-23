@@ -14,9 +14,11 @@ export function WordCard({ word, onPlay }: { word: VocabWord; onPlay?: (korean: 
         <AppText korean weight="bold" className="text-lg">
           {word.korean}
         </AppText>
-        <AppText variant="caption" className="text-muted">
-          {word.romanization}
-        </AppText>
+        {word.romanization ? (
+          <AppText variant="caption" className="text-muted">
+            {word.romanization}
+          </AppText>
+        ) : null}
         <AppText variant="caption">{word.french}</AppText>
       </View>
       <IconButton icon="play" tone="soft" size={32} label={`Écouter ${word.korean}`} onPress={() => onPlay?.(word.korean)} />

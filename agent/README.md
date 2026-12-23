@@ -5,7 +5,7 @@ Règles et contexte du projet pour les agents IA (et pour moi). À lire avant to
 | Fichier | Contenu |
 |---|---|
 | [produit.md](produit.md) | Le concept, le programme TOPIK et les fonctionnalités de la V1 |
-| [architecture.md](architecture.md) | Dossiers, librairies, backend proxy, format des réponses de Claude |
+| [architecture.md](architecture.md) | Dossiers, librairies, données sauvegardées sur le téléphone |
 | [design.md](design.md) | Couleurs, typo et composants repris de la maquette |
 | [sprints.md](sprints.md) | Découpage en sprints, de A à Z |
 | [workflow.md](workflow.md) | Branches, commits, versions, releases |
