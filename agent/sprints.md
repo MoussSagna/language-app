@@ -75,6 +75,18 @@ Objectif : l'app devient mon carnet de bord, sans chat ni serveur.
 
 Fini quand : je ferme l'app, je la rouvre, et ma progression est toujours là.
 
+## Sprint 4.1 — Écrans conformes à la maquette · `v0.4.1`
+
+Objectif : chaque écran suit la maquette (couleurs, typo, cartes), y compris ceux qu'elle ne montre pas.
+
+- [x] Vocabulaire : romanisation affichée sous chaque mot, comme dans la maquette (calculée si le contenu n'en donne pas)
+- [x] Leçon : objectifs en carte, exemples en cartes avec romanisation et bouton écoute, mots en cartes, grammaire en carte, bouton fixé en bas
+- [x] Bilan d'unité : même mise en page que l'interro (barre 1 / 5, question en carte, retour vert ou rouge, « Suivant »)
+- [x] Résultat d'interro et de bilan : même écran de score
+- [ ] Accueil : illustration de la maquette (prévue au sprint 9, à fournir)
+
+Fini quand : posés côte à côte, les écrans et la maquette ont le même style.
+
 ## Sprint 5 — Exercices des leçons · `v0.5.0`
 
 Objectif : pratiquer dans chaque leçon, pas seulement lire.

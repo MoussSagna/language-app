@@ -1,20 +1,42 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, View } from "react-native";
-import { Button } from "@/components/ui/Button";
+import { ExampleCard } from "@/components/lesson/ExampleCard";
+import { GrammarCard } from "@/components/lesson/GrammarCard";
 import { AppText } from "@/components/ui/AppText";
+import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
 import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
-import { examples, grammarRules, lessons, unit1, vocabulary } from "@/content/curriculum/level1";
+import { WordCard } from "@/components/vocab/WordCard";
+import { examples, grammarRules, lessons, unit1 } from "@/content/curriculum/level1";
+import { wordsForLesson } from "@/features/program/lessonWords";
 import { useProgramStore } from "@/store/programStore";
+import { colors } from "@/theme/colors";
+
+function SectionTitle({ children }: { children: string }) {
+  return (
+    <AppText variant="title" weight="semibold">
+      {children}
+    </AppText>
+  );
+}
 
 export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const lesson = lessons.find((item) => item.id === lessonId);
   const completeLesson = useProgramStore((state) => state.completeLesson);
-  if (!lesson) return <Screen><ScreenHeader title="Leçon introuvable" /><AppText className="px-5 text-muted">Cette leçon n’existe pas dans le programme publié.</AppText></Screen>;
+  const done = useProgramStore((state) => (lesson ? state.completedLessonIds.includes(lesson.id) : false));
+  if (!lesson) {
+    return (
+      <Screen>
+        <ScreenHeader title="Leçon introuvable" />
+        <AppText className="px-5 text-muted">Cette leçon n’existe pas dans le programme publié.</AppText>
+      </Screen>
+    );
+  }
 
-  const lessonExamples = examples.filter((example) => lesson.sections.some((section) => section.exampleIds?.includes(example.id)));
-  const lessonWords = vocabulary.filter((word) => lesson.vocabularyIds.includes(word.id));
+  const lessonWords = wordsForLesson(lesson.id);
   const lessonGrammar = grammarRules.filter((rule) => lesson.grammarRuleIds.includes(rule.id));
   const isFinalLesson = lesson.id === unit1.lessonIds.at(-1);
   const finish = () => {
@@ -25,29 +47,59 @@ export default function LessonScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title={lesson.title} />
-      <ScrollView contentContainerClassName="gap-5 px-5 pb-6 pt-2">
-        <View className="rounded-2xl bg-primary-soft p-4">
-          <AppText variant="caption" weight="semibold" className="text-primary">TOPIK I · Unité 1 · Leçon {lesson.order}</AppText>
-          {lesson.objectives.map((objective) => <AppText key={objective} weight="medium" className="mt-2">Objectif : {objective}</AppText>)}
-        </View>
-        {lesson.sections.map((section) => (
-          <View key={section.id} className="gap-2">
-            <AppText variant="title" weight="semibold">{section.heading}</AppText>
-            <AppText className="leading-6 text-muted">{section.bodyFr}</AppText>
-            {section.exampleIds?.map((id) => examples.find((example) => example.id === id)).filter((example) => example !== undefined).map((example) => (
-              <View key={example.id} className="rounded-2xl bg-surface p-4">
-                <AppText variant="title" korean weight="semibold">{example.korean}</AppText>
-                <AppText className="mt-1">{example.translationFr}</AppText>
-                <AppText variant="caption" className="mt-1 text-muted">{example.contextFr}</AppText>
+      <ScreenHeader title={`Leçon ${lesson.order}`} />
+      <ScrollView contentContainerClassName="gap-6 px-5 pb-6 pt-1">
+        <View className="gap-3">
+          <Chip tone="soft" label={`TOPIK I · Unité 1 · ${lesson.estimatedMinutes} min`} />
+          <AppText variant="hero" weight="bold" className="text-center text-[28px] leading-9">
+            {lesson.title}
+          </AppText>
+          <View className="gap-2 rounded-2xl bg-primary-soft p-4">
+            <AppText variant="caption" weight="semibold" className="text-primary">
+              Objectifs
+            </AppText>
+            {lesson.objectives.map((objective) => (
+              <View key={objective} className="flex-row items-start gap-2.5">
+                <Ionicons name="checkmark-circle" size={20} color={colors.primary} />
+                <AppText weight="medium" className="flex-1">
+                  {objective}
+                </AppText>
               </View>
             ))}
           </View>
+        </View>
+
+        {lesson.sections.map((section) => (
+          <View key={section.id} className="gap-3">
+            <SectionTitle>{section.heading}</SectionTitle>
+            <AppText className="text-muted">{section.bodyFr}</AppText>
+            {section.exampleIds
+              ?.map((id) => examples.find((example) => example.id === id))
+              .filter((example) => example !== undefined)
+              .map((example) => <ExampleCard key={example.id} example={example} />)}
+          </View>
         ))}
-        {lessonWords.length > 0 && <View className="gap-2"><AppText variant="title" weight="semibold">Mots de la leçon</AppText>{lessonWords.map((word) => <AppText key={word.id} korean>{word.lemma} · {word.translations.map((translation) => translation.text).join(", ")}</AppText>)}</View>}
-        {lessonGrammar.map((rule) => <View key={rule.id} className="gap-2 rounded-2xl border border-line p-4"><AppText variant="title" weight="semibold">Grammaire · {rule.title}</AppText><AppText>{rule.explanationFr}</AppText>{rule.formation.map((form) => <AppText key={form} variant="caption" className="text-muted">• {form}</AppText>)}</View>)}
-        <Button label={isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"} icon="checkmark" onPress={finish} />
+
+        {lessonWords.length > 0 && (
+          <View className="gap-3">
+            <SectionTitle>Mots de la leçon</SectionTitle>
+            {lessonWords.map((word) => (
+              <WordCard key={word.korean} word={word} />
+            ))}
+          </View>
+        )}
+
+        {lessonGrammar.map((rule) => (
+          <GrammarCard key={rule.id} rule={rule} />
+        ))}
       </ScrollView>
+      <View className="border-t border-line bg-white px-5 pb-2 pt-3">
+        <Button
+          label={done ? "Revenir au programme" : isFinalLesson ? "Terminer et passer au bilan" : "Terminer la leçon"}
+          icon={done ? "arrow-forward" : "checkmark"}
+          onPress={done ? () => router.replace("/(tabs)/programme") : finish}
+        />
+      </View>
     </Screen>
   );
 }

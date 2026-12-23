@@ -7,6 +7,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Modifié
 
+- Écrans alignés sur la maquette : Leçon (objectifs, exemples, mots et grammaire en cartes), Bilan d'unité (même mise en page que l'interro), écran de résultat commun à l'interro et au bilan.
+- La romanisation s'affiche sous chaque mot du vocabulaire et sous les exemples des leçons.
 - Changement de cap : Chingu devient une app de suivi d'apprentissage. Onglets Programme, Vocabulaire et Progrès ; l'accueil est mis à jour.
 - Le vocabulaire démarre vide et se remplit avec les mots des leçons terminées.
 
