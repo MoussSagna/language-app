@@ -38,6 +38,7 @@ L'app suit un vrai programme, calé sur le **TOPIK** (Test of Proficiency in Kor
 1. Programme TOPIK I : unités, leçons, bilans d'unité, progression débloquée.
 2. Vocabulaire : les mots des leçons terminées, avec « Mes mots » et « À revoir ».
 3. Interros de vocabulaire, qui mettent à jour les mots réussis et ratés.
+   - Interrogation sur les mots, dans les deux sens : un mot s'affiche (en coréen ou en français), je devine sa traduction, je retourne la carte et je dis si je savais.
 4. Écran Progrès : série, statistiques et historique.
 5. Exercices des leçons, révisions espacées et audio (voir [sprints.md](sprints.md)).
 

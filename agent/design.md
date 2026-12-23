@@ -39,6 +39,7 @@ L'écran d'accueil utilise un dégradé du violet nuit (`#2A2140`) vers le viole
 
 - Rayons : bulles et cartes `rounded-2xl` (16), boutons principaux `rounded-2xl`, puces et micro `rounded-full`.
 - Vocabulaire : onglets segmentés « Mes mots » / « À revoir », cartes mot + romanisation + traduction, bouton lecture et coche verte, bouton « Lancer une interro ».
+- Interrogation des mots (sprint 6) : choix du sens (coréen → français, français → coréen, mélangé), grande carte du mot en `korean-xl` (ou en français), bouton « Voir la réponse » qui retourne la carte (traduction + romanisation), puis deux boutons « À revoir » (clair) et « Je savais » (violet) ; même barre `3 / 10` que l'interro.
 - Interro : barre de progression + compteur `3 / 5`, carte du mot avec lecture, 4 options, retour vert ou rouge, bouton « Suivant → ».
 - Leçon : pastille « TOPIK I · Unité · durée », titre centré, carte Objectifs violet clair, exemples en `ExampleCard` (coréen, romanisation, écoute, traduction, contexte), mots en `WordCard` sans coche, grammaire en `GrammarCard`, bouton fixé en bas.
 - Bilan d'unité : même mise en page que l'interro (barre + « 1 / 5 », question en carte grise, `QuizOption`, `ExplanationBanner`, « Suivant »).
